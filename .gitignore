@@ -1,0 +1,14 @@
+
+# Large model file
+*.gguf
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Secrets
+.env
