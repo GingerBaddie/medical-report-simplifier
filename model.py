@@ -1,22 +1,22 @@
 
 from llama_cpp import Llama
-import os
+from huggingface_hub import hf_hub_download
 
-MODEL_PATH = os.path.join(
-    os.path.dirname(__file__),
-    "qwen-medical-Q4_K_M.gguf"
-)
+
+REPO_ID = "GingerBaddie/simplifier"
+MODEL_FILE = "qwen-medical-Q4_K_M.gguf"
+
 
 def load_model():
-    """Load the fine-tuned Qwen GGUF model using CPU."""
+    """Download and load the fine-tuned GGUF model."""
 
-    if not os.path.exists(MODEL_PATH):
-        raise FileNotFoundError(
-            f"Model file not found: {MODEL_PATH}"
-        )
+    model_path = hf_hub_download(
+        repo_id=REPO_ID,
+        filename=MODEL_FILE
+    )
 
     model = Llama(
-        model_path=MODEL_PATH,
+        model_path=model_path,
         n_ctx=2048,
         n_threads=4,
         n_gpu_layers=0,
@@ -24,36 +24,3 @@ def load_model():
     )
 
     return model
-
-
-def simplify_text(model, tokenizer, text, max_new_tokens=256):
-    """Simplify medical text using the fine-tuned model."""
-
-    messages = [
-        {
-            "role": "system",
-            "content": (
-                "You are a medical text simplification assistant. "
-                "Rewrite complex medical language in simple everyday English. "
-                "Explain difficult medical terms while preserving important "
-                "medical findings, numbers, negations, and uncertainty. "
-                "Do not invent information or provide medical advice."
-            )
-        },
-        {
-            "role": "user",
-            "content": (
-                "Simplify the following medical text:\n\n" + text
-            )
-        }
-    ]
-
-    response = model.create_chat_completion(
-        messages=messages,
-        max_tokens=max_new_tokens,
-        temperature=0.0
-    )
-
-    result = response["choices"][0]["message"]["content"]
-
-    return result.strip()
