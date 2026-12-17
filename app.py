@@ -408,7 +408,7 @@ with tab_simplify:
         run = st.button(
             "Simplify",
             type="primary",
-            use_container_width=True
+            width=True
         )
 
     with col2:
@@ -571,7 +571,7 @@ with tab_simplify:
                         terms,
                         columns=["Medical term", "Plain meaning"]
                     ),
-                    use_container_width=True,
+                    width=True,
                     hide_index=True
                 )
 
@@ -695,7 +695,7 @@ with tab_eval:
                             "Fine-tuned Qwen"
                         ]
                     ),
-                    use_container_width=True,
+                    width=True,
                     hide_index=True
                 )
 
@@ -733,7 +733,7 @@ with tab_eval:
                             "Base Qwen": base_scores,
                             "Fine-tuned Qwen": ft_scores
                         }),
-                        use_container_width=True,
+                        width=True,
                         hide_index=True
                     )
 
@@ -794,7 +794,7 @@ with tab_eval:
 
             st.dataframe(
                 predictions,
-                use_container_width=True
+                width=True
             )
 
 
